@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlignerTracker Support & Legal</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --dark: #002d5f;
+            --light: #f8fbff;
+            --accent: #00a8ff;
+            --card-bg: rgba(255, 255, 255, 0.98);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0; padding: 0; background-color: #f0f4f8; color: #333; line-height: 1.6;
+            transition: direction 0.3s;
+        }
+
+        .lang-bar {
+            position: sticky; top: 0; background: var(--card-bg);
+            padding: 10px 20px; text-align: right; z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        select {
+            padding: 8px 15px; border-radius: 20px; border: 1px solid var(--primary);
+            font-size: 14px; cursor: pointer; background: white;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: white; padding: 60px 20px; text-align: center;
+        }
+
+        .container { max-width: 900px; margin: -40px auto 40px; padding: 0 20px; }
+
+        section {
+            background: var(--card-bg); padding: 40px; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08); margin-bottom: 30px;
+        }
+
+        h2 { color: var(--primary); border-bottom: 2px solid var(--light); padding-bottom: 10px; margin-top: 0; }
+        h3 { font-size: 1.1rem; color: var(--dark); margin-top: 25px; }
+        
+        .btn {
+            display: inline-block; background: var(--primary); color: white;
+            padding: 12px 30px; border-radius: 25px; text-decoration: none;
+            font-weight: bold; transition: 0.3s; margin-top: 10px;
+        }
+        .btn:hover { background: var(--accent); transform: translateY(-2px); }
+
+        .legal-link { color: var(--primary); text-decoration: underline; font-weight: 500; }
+
+        footer { text-align: center; padding: 40px; color: #777; font-size: 0.9rem; }
+
+        [dir="rtl"] { text-align: right; }
+        [dir="rtl"] .lang-bar { text-align: left; }
+    </style>
+</head>
+<body>
+
+<div class="lang-bar">
+    <select id="langPicker" onchange="updateContent()">
+        <option value="en">English (US)</option>
+        <option value="ja">日本語</option>
+        <option value="zh-hans">简体中文</option>
+        <option value="zh-hk">繁體中文（香港）</option>
+        <option value="zh-tw">繁體中文（台灣）</option>
+        <option value="ko">한국어</option>
+        <option value="es">Español</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="en-gb">English (UK/AU)</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="ar">العربية</option>
+        <option value="th">ไทย</option>
+        <option value="hi">हिन्दी</option>
+        <option value="vi">Tiếng Việt</option>
+    </select>
+</div>
+
+<header>
+    <h1 id="appTitle">AlignerTracker</h1>
+    <p id="appSubtitle">Support & Legal Information</p>
+</header>
+
+<div class="container" id="mainContent">
+    <!-- Content injected by JS -->
+</div>
+
+<footer>
+    <p id="copyrightLine">© 2026 TN-House. All Rights Reserved.</p>
+</footer>
+
+<script>
+const data = {
+    en: {
+        subtitle: "Smart Management for Your Smile",
+        support: { t: "Support", p: "Have questions or found a bug? We are here to help.", btn: "Open Support Form" },
+        collect: { t: "Information Collection & Purpose", p1: "1. Usage Data: We collect anonymized usage logs via Apple's standard analytics to improve app stability.", p2: "2. Payments: Subscription processing is handled via Apple StoreKit. Please refer to the <a class='legal-link' href='https://www.apple.com/legal/privacy/' target='_blank'>Apple Privacy Policy</a>." },
+        privacy: { t: "Handling of Personal Information", p: "AlignerTracker does not store your personal information on our servers. All data is saved locally on your device and iCloud." },
+        disclaimer: { t: "Disclaimer", p: "AlignerTracker is a management tool and does not provide medical diagnosis. Always consult your orthodontist for clinical decisions." },
+        terms: { t: "Terms of Use", p: "By using this app, you agree to the <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' target='_blank'>Apple Standard EULA</a>." },
+        copyright: { t: "Copyright", p: "All content within AlignerTracker is the property of TN-House." }
+    },
+    ja: {
+        subtitle: "あなたの笑顔のためのスマートな管理",
+        support: { t: "サポート", p: "ご質問や不具合の報告は、こちらのフォームから承ります。", btn: "お問い合わせフォームを開く" },
+        collect: { t: "収集する情報と利用目的", p1: "1. 利用データ: アプリの安定性向上のため、Appleの標準アナリティクスを介して匿名化されたログを収集する場合があります。", p2: "2. 決済: サブスクリプション決済はApple StoreKitを介して行われます。詳細は<a class='legal-link' href='https://www.apple.com/legal/privacy/' target='_blank'>Appleプライバシーポリシー</a>をご確認ください。" },
+        privacy: { t: "個人情報の取扱について", p: "AlignerTrackerはサーバー上で個人情報を保持しません。データはすべてデバイス内および個人のiCloudにのみ保存されます。" },
+        disclaimer: { t: "免責事項", p: "本アプリは管理ツールであり、医療的な診断を行うものではありません。治療に関する判断は必ず歯科医師にご相談ください。" },
+        terms: { t: "利用規約", p: "本アプリの使用には、Appleの<a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' target='_blank'>標準規約（EULA）</a>が適用されます。" },
+        copyright: { t: "著作権", p: "AlignerTrackerに含まれるすべてのコンテンツの著作権はTN-Houseに帰属します。" }
+    },
+    "zh-hans": {
+        subtitle: "智能管理您的微笑",
+        support: { t: "支持", p: "有任何疑问或发现漏洞？我们在这里为您提供帮助。", btn: "打开支持表单" },
+        collect: { t: "信息收集与目的", p1: "1. 使用数据：我们通过 Apple 的标准分析收集匿名日志。", p2: "2. 付款：所有支付均通过 Apple StoreKit 处理。请参阅 <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Apple 隐私政策</a>。" },
+        privacy: { t: "个人信息处理", p: "应用不会在服务器上存储个人数据，所有进度均保存在设备和 iCloud 中。" },
+        disclaimer: { t: "免责声明", p: "本应用不提供医疗诊断。有关临床决策，请务必咨询您的正畸医生。" },
+        terms: { t: "使用条款", p: "使用本应用即表示您同意 <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>Apple 标准 EULA</a>。" },
+        copyright: { t: "著作权", p: "AlignerTracker 的所有权归 TN-House 所有。" }
+    },
+    "zh-hk": {
+        subtitle: "智能管理您的微笑",
+        support: { t: "支援", p: "有任何查詢或發現錯誤？我哋會隨時提供協助。", btn: "打開支援表單" },
+        collect: { t: "收集資訊與目的", p1: "1. 使用數據：我哋透過 Apple 嘅標準分析收集匿名日誌。", p2: "2. 付款：所有支付均透過 Apple StoreKit 處理。請參閱 <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Apple 隱私政策</a>。" },
+        privacy: { t: "個人資訊處理", p: "應用程式唔會喺伺服器上儲存個人資料，所有進度均儲存喺裝置同 iCloud。" },
+        disclaimer: { t: "免責聲明", p: "本應用程式唔提供醫療診斷。有關臨床決策，請務必諮詢您嘅牙齒矯正醫生。" },
+        terms: { t: "使用條款", p: "使用本應用程式即表示您同意 <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>Apple 標準 EULA</a>。" },
+        copyright: { t: "著作權", p: "AlignerTracker 嘅所有權歸 TN-House 所有。" }
+    },
+    "zh-tw": {
+        subtitle: "智能管理您的微笑",
+        support: { t: "支援", p: "有任何疑問或發現錯誤？我們在這裡為您提供協助。", btn: "打開支援表單" },
+        collect: { t: "收集資訊與目的", p1: "1. 使用資料：我們透過 Apple 的標準分析收集匿名記錄。", p2: "2. 付款：所有支付均透過 Apple StoreKit 處理。請參閱 <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Apple 隱私政策</a>。" },
+        privacy: { t: "個人資料處理", p: "應用程式不會在伺服器上儲存個人資料，所有進度均儲存在裝置與 iCloud。" },
+        disclaimer: { t: "免責聲明", p: "本應用程式不提供醫療診斷。有關臨床決策，請務必諮詢您的牙齒矯正醫生。" },
+        terms: { t: "使用條款", p: "使用本應用程式即表示您同意 <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>Apple 標準 EULA</a>。" },
+        copyright: { t: "著作權", p: "AlignerTracker 的所有權歸 TN-House 所有。" }
+    },
+    ko: {
+        subtitle: "당신의 미소를 위한 스마트 관리",
+        support: { t: "지원", p: "문의 사항이나 버그 제보는 아래 양식을 이용해 주세요.", btn: "지원 양식 열기" },
+        collect: { t: "정보 수집 및 목적", p1: "1. 사용 데이터: 앱 안정성을 위해 Apple 표준 분석을 통해 익명 로그를 수집합니다.", p2: "2. 결제: 모든 결제는 Apple StoreKit을 통해 처리됩니다. <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Apple 개인정보 처리방침</a>을 참조하십시오." },
+        privacy: { t: "개인정보 취급", p: "AlignerTracker는 서버에 개인정보를 저장하지 않습니다. 모든 데이터는 기기 및 iCloud에 저장됩니다." },
+        disclaimer: { t: "면책 조항", p: "본 앱은 관리 도구이며 의료 진단을 제공하지 않습니다. 치료 결정은 반드시 치과의사와 상담하십시오." },
+        terms: { t: "이용 약관", p: "앱을 사용하면 <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>Apple 표준 EULA</a>에 동의하게 됩니다." },
+        copyright: { t: "저작권", p: "AlignerTracker의 모든 콘텐츠 저작권은 TN-House에 있습니다." }
+    },
+    es: {
+        subtitle: "Gestión inteligente para su sonrisa",
+        support: { t: "Soporte", p: "¿Tiene preguntas o encontró un error? Estamos aquí para ayudar.", btn: "Abrir formulario de soporte" },
+        collect: { t: "Recopilación de información", p1: "1. Datos de uso: Recopilamos registros anónimos a través de Apple Analytics.", p2: "2. Pagos: Las suscripciones se gestionan mediante Apple StoreKit. Consulte la <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Política de Privacidad de Apple</a>." },
+        privacy: { t: "Tratamiento de datos personales", p: "No almacenamos sus datos en servidores. Todo se guarda localmente y en iCloud." },
+        disclaimer: { t: "Descargo de responsabilidad", p: "Esta app es una herramienta de gestión, no proporciona diagnósticos médicos. Consulte a su ortodoncista." },
+        terms: { t: "Términos de uso", p: "Al usar esta app, acepta el <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>EULA estándar de Apple</a>." },
+        copyright: { t: "Derechos de autor", p: "Todo el contenido es propiedad de TN-House." }
+    },
+    de: {
+        subtitle: "Intelligentes Management für Ihr Lächeln",
+        support: { t: "Support", p: "Fragen oder Fehler gefunden? Wir sind für Sie da.", btn: "Support-Formular öffnen" },
+        collect: { t: "Datenerhebung & Zweck", p1: "1. Nutzungsdaten: Wir sammeln anonymisierte Protokolle über Apple Analytics.", p2: "2. Zahlungen: Abonnements werden über Apple StoreKit abgewickelt. Siehe <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Apple Datenschutzrichtlinie</a>." },
+        privacy: { t: "Umgang mit personenbezogenen Daten", p: "Wir speichern keine Daten auf Servern. Alles wird lokal und in iCloud gespeichert." },
+        disclaimer: { t: "Haftungsausschluss", p: "Diese App ist ein Management-Tool, keine medizinische Diagnose. Fragen Sie Ihren Kieferorthopäden." },
+        terms: { t: "Nutzungsbedingungen", p: "Mit der Nutzung stimmen Sie der <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>Apple Standard-EULA</a> zu." },
+        copyright: { t: "Urheberrecht", p: "Alle Inhalte sind Eigentum von TN-House." }
+    },
+    fr: {
+        subtitle: "Gestion intelligente pour votre sourire",
+        support: { t: "Support", p: "Des questions ? Nous sommes là pour vous aider.", btn: "Ouvrir le formulaire" },
+        collect: { t: "Collecte des données", p1: "1. Données d'utilisation : Journaux anonymes via Apple Analytics.", p2: "2. Paiements : Gérés par Apple StoreKit. Voir la <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Politique de confidentialité Apple</a>." },
+        privacy: { t: "Données personnelles", p: "Aucune donnée n'est stockée sur nos serveurs. Tout est sur votre appareil et iCloud." },
+        disclaimer: { t: "Avis de non-responsabilité", p: "Ceci est un outil de gestion, pas un diagnostic médical. Consultez votre orthodontiste." },
+        terms: { t: "Conditions d'utilisation", p: "En utilisant cette app, vous acceptez l'<a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>EULA standard d'Apple</a>." },
+        copyright: { t: "Droits d'auteur", p: "Tout le contenu appartient à TN-House." }
+    },
+    "en-gb": {
+        subtitle: "Smart Management for Your Smile",
+        support: { t: "Support", p: "Have enquiries or found a bug? We are here to help.", btn: "Open Support Form" },
+        collect: { t: "Information Collection & Purpose", p1: "1. Usage Data: We collect anonymised usage logs via Apple's standard analytics.", p2: "2. Payments: Subscriptions are handled via Apple StoreKit. See the <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Apple Privacy Policy</a>." },
+        privacy: { t: "Personal Information", p: "AlignerTracker does not store personal data on our servers. Data is saved locally and on iCloud." },
+        disclaimer: { t: "Disclaimer", p: "AlignerTracker is a management tool, not a medical diagnostic tool. Consult your orthodontist." },
+        terms: { t: "Terms of Use", p: "By using this app, you agree to the <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>Apple Standard EULA</a>." },
+        copyright: { t: "Copyright", p: "All content is the property of TN-House." }
+    },
+    it: {
+        subtitle: "Gestione intelligente per il tuo sorriso",
+        support: { t: "Supporto", p: "Domande? Siamo qui per aiutarti.", btn: "Apri il modulo" },
+        collect: { t: "Raccolta dati", p1: "1. Dati d'uso: Log anonimi tramite Apple Analytics.", p2: "2. Pagamenti: Gestiti tramite Apple StoreKit. Vedi <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Privacy Apple</a>." },
+        privacy: { t: "Dati personali", p: "Non salviamo dati sui server. Tutto è locale e su iCloud." },
+        disclaimer: { t: "Disclaimer", p: "Strumento di gestione, non fornisce diagnosi mediche. Consulta il tuo ortodontista." },
+        terms: { t: "Termini di servizio", p: "Usando l'app, accetti l'<a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>EULA standard di Apple</a>." },
+        copyright: { t: "Copyright", p: "Tutti i contenuti sono di TN-House." }
+    },
+    pt: {
+        subtitle: "Gestão inteligente para o seu sorriso",
+        support: { t: "Suporte", p: "Dúvidas? Estamos aqui para ajudar.", btn: "Abrir formulário" },
+        collect: { t: "Coleta de dados", p1: "1. Dados de uso: Logs anônimos via Apple Analytics.", p2: "2. Pagamentos: Via Apple StoreKit. Veja a <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Política de Privacidade Apple</a>." },
+        privacy: { t: "Dados pessoais", p: "Não armazenamos dados em servidores. Tudo fica no dispositivo e iCloud." },
+        disclaimer: { t: "Aviso legal", p: "Ferramenta de gestão, não substitui diagnóstico médico. Consulte seu dentista." },
+        terms: { t: "Termos de uso", p: "Ao usar, você aceita o <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>EULA padrão da Apple</a>." },
+        copyright: { t: "Direitos autorais", p: "Todo o conteúdo pertence à TN-House." }
+    },
+    ar: {
+        subtitle: "إدارة ذكية لابتسامتك",
+        support: { t: "الدعم", p: "لديك استفسارات؟ نحن هنا للمساعدة.", btn: "افتح نموذج الدعم" },
+        collect: { t: "جمع المعلومات والغرض منها", p1: "1. بيانات الاستخدام: نجمع سجلات مجهولة عبر تحليلات Apple.", p2: "2. المدفوعات: تتم عبر Apple StoreKit. راجع <a class='legal-link' href='https://www.apple.com/legal/privacy/'>سياسة خصوصية Apple</a>." },
+        privacy: { t: "التعامل مع المعلومات الشخصية", p: "لا نخزن بياناتك على خوادمنا. يتم حفظ كل شيء محلياً وفي iCloud." },
+        disclaimer: { t: "إخلاء المسؤولية", p: "هذا التطبيق أداة إدارة ولا يقدم تشخيصاً طبياً. استشر طبيب التقويم دائماً." },
+        terms: { t: "شروط الاستخدام", p: "باستخدام التطبيق، فإنك توافق على <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>اتفاقية Apple القياسية</a>." },
+        copyright: { t: "حقوق النشر", p: "جميع المحتويات ملك لـ TN-House." }
+    },
+    th: {
+        subtitle: "การจัดการที่ชาญฉลาดเพื่อรอยยิ้มของคุณ",
+        support: { t: "ฝ่ายสนับสนุน", p: "มีคำถาม? เราพร้อมช่วยเหลือ", btn: "เปิดแบบฟอร์มสนับสนุน" },
+        collect: { t: "การเก็บข้อมูลและวัตถุประสงค์", p1: "1. ข้อมูลการใช้งาน: เก็บข้อมูลนิรนามผ่าน Apple Analytics", p2: "2. การชำระเงิน: ผ่าน Apple StoreKit โปรดดู <a class='legal-link' href='https://www.apple.com/legal/privacy/'>นโยบายความเป็นส่วนตัวของ Apple</a>" },
+        privacy: { t: "การจัดการข้อมูลส่วนบุคคล", p: "เราไม่เก็บข้อมูลบนเซิร์ฟเวอร์ ข้อมูลทั้งหมดจะอยู่ในเครื่องและ iCloud" },
+        disclaimer: { t: "ข้อสงวนสิทธิ์", p: "แอปนี้เป็นเครื่องมือจัดการ ไม่ใช่การวินิจฉัยทางการแพทย์ โปรดปรึกษาแพทย์จัดฟันของคุณ" },
+        terms: { t: "เงื่อนไขการใช้งาน", p: "การใช้แอปถือว่าคุณยอมรับ <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>Apple Standard EULA</a>" },
+        copyright: { t: "ลิขสิทธิ์", p: "เนื้อหาทั้งหมดเป็นของ TN-House" }
+    },
+    hi: {
+        subtitle: "आपकी मुस्कान के लिए स्मार्ट प्रबंधन",
+        support: { t: "सहायता", p: "कोई प्रश्न? हम यहाँ मदद के लिए हैं।", btn: "सहायता फॉर्म खोलें" },
+        collect: { t: "सूचना संग्रह और उद्देश्य", p1: "1. उपयोग डेटा: Apple Analytics के माध्यम से अनाम लॉग।", p2: "2. भुगतान: Apple StoreKit के माध्यम से। <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Apple गोपनीयता नीति</a> देखें।" },
+        privacy: { t: "व्यक्तिगत जानकारी का प्रबंधन", p: "हम सर्वर पर डेटा स्टोर नहीं करते हैं। सब कुछ डिवाइस और iCloud में है।" },
+        disclaimer: { t: "अस्वीकरण", p: "यह ऐप प्रबंधन टूल है, चिकित्सा निदान नहीं। अपने ऑर्थोडॉन्टिस्ट से सलाह लें।" },
+        terms: { t: "उपयोग की शर्तें", p: "उपयोग करके आप <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>Apple Standard EULA</a> से सहमत हैं।" },
+        copyright: { t: "कॉपीराइट", p: "सभी सामग्री TN-House की संपत्ति है।" }
+    },
+    vi: {
+        subtitle: "Quản lý thông minh cho nụ cười của bạn",
+        support: { t: "Hỗ trợ", p: "Bạn có thắc mắc? Chúng tôi sẵn sàng giúp đỡ.", btn: "Mở biểu mẫu hỗ trợ" },
+        collect: { t: "Thu thập thông tin", p1: "1. Dữ liệu sử dụng: Nhật ký ẩn danh qua Apple Analytics.", p2: "2. Thanh toán: Qua Apple StoreKit. Xem <a class='legal-link' href='https://www.apple.com/legal/privacy/'>Chính sách quyền riêng tư của Apple</a>." },
+        privacy: { t: "Xử lý thông tin cá nhân", p: "Chúng tôi không lưu trữ dữ liệu trên máy chủ. Mọi thứ được lưu trên thiết bị và iCloud." },
+        disclaimer: { t: "Miễn trừ trách nhiệm", p: "Ứng dụng này là công cụ quản lý, không phải chẩn đoán y tế. Hãy hỏi bác sĩ chỉnh nha của bạn." },
+        terms: { t: "Điều khoản sử dụng", p: "Bằng cách sử dụng, bạn đồng ý với <a class='legal-link' href='https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'>EULA tiêu chuẩn của Apple</a>." },
+        copyright: { t: "Bản quyền", p: "Mọi nội dung thuộc sở hữu của TN-House." }
+    }
+};
+
+function updateContent() {
+    const lang = document.getElementById('langPicker').value;
+    const content = data[lang] || data['en'];
+    document.body.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+
+    const html = `
+        <section>
+            <h2>${content.support.t}</h2>
+            <p>${content.support.p}</p>
+            <a href="https://forms.gle/78sAM9izhpsXXqZ56" class="btn" target="_blank">${content.support.btn}</a>
+        </section>
+
+        <section>
+            <h2>${content.collect.t}</h2>
+            <p>${content.collect.p1}</p>
+            <p>${content.collect.p2}</p>
+        </section>
+
+        <section>
+            <h2>${content.privacy.t}</h2>
+            <p>${content.privacy.p}</p>
+        </section>
+
+        <section>
+            <h2>${content.disclaimer.t}</h2>
+            <p>${content.disclaimer.p}</p>
+        </section>
+
+        <section>
+            <h2>${content.terms.t}</h2>
+            <p>${content.terms.p}</p>
+        </section>
+
+        <section>
+            <h2>${content.copyright.t}</h2>
+            <p>${content.copyright.p}</p>
+        </section>
+    `;
+    
+    document.getElementById('appSubtitle').innerText = content.subtitle;
+    document.getElementById('mainContent').innerHTML = html;
+}
+
+window.onload = updateContent;
+</script>
+
+</body>
+</html>
